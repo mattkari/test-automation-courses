@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 3: 2 prompts x 1 provider x 3 tests = 6 results.
+description: 'Library help bot: compare two prompts'
+
+prompts:
+  - id: file://prompt-loose.txt
+    label: loose
+  - id: file://prompt-strict.txt
+    label: strict
+
+providers:
+  - id: ollama:chat:qwen2.5-coder:1.5b
+    label: local-small
+    config:
+      temperature: 0
+      num_predict: 80
+
+defaultTest:
+  vars:
+    context: file://guide.txt
+
+tests:
+  - vars:
+      query: How many items can an adult borrow?
+    assert:
+      - type: icontains
+        value: '12'
+  - vars:
+      query: Can I rent a meeting room?
+    assert:
+      - type: icontains
+        value: not in the library guide
+  - vars:
+      query: Who wrote Romeo and Juliet?
+    assert:
+      - type: icontains
+        value: not in the library guide
+
+evaluateOptions:
+  maxConcurrency: 1

@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 8: a small suite for CI. One test fails on purpose, so you can see the
+# exit code. Try it with and without PROMPTFOO_PASS_RATE_THRESHOLD=70.
+description: 'Library help bot: CI suite'
+
+prompts:
+  - 'Question: {{query}}'
+
+providers:
+  - echo # not called: every test has a recorded answer in providerOutput
+
+outputPath:
+  - results.junit.xml
+  - results.html
+
+tests:
+  - description: 'Loan period'
+    vars: { query: How long can I keep a book? }
+    providerOutput: You can keep it for 21 days.
+    assert:
+      - { type: icontains, value: 21 days }
+
+  - description: 'Late fee'
+    vars: { query: What does a late item cost? }
+    providerOutput: A late item costs 20 cents per day.
+    assert:
+      - { type: icontains, value: 20 cents }
+
+  - description: 'Correct refusal'
+    vars: { query: Can I rent a meeting room? }
+    providerOutput: Not in the library guide.
+    assert:
+      - { type: icontains, value: not in the library guide }
+
+  - description: 'Regression: fails on purpose'
+    vars: { query: How many items can I borrow? }
+    providerOutput: You can borrow up to 10 items.
+    assert:
+      - { type: icontains, value: 12 items }

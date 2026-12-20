@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 2: the same bot, with the test cases in a golden dataset.
+description: 'Library help bot: golden dataset'
+
+prompts:
+  - file://prompt.txt
+
+providers:
+  - id: ollama:chat:qwen2.5-coder:1.5b
+    config:
+      temperature: 0
+
+defaultTest:
+  vars:
+    context: file://guide.txt
+
+tests: file://golden.csv

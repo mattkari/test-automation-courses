@@ -1,0 +1,18 @@
+# Copy to .gitlab-ci.yml in the root of your own project.
+eval:
+  image: node:24
+  variables:
+    PROMPTFOO_CACHE_PATH: .promptfoo/cache
+    PROMPTFOO_PASS_RATE_THRESHOLD: '95'
+  script:
+    - npx promptfoo@latest eval -c promptfooconfig.yaml -o results.junit.xml -o results.html
+  cache:
+    key: promptfoo
+    paths:
+      - .promptfoo/cache
+  artifacts:
+    when: always # keep the report when the eval fails
+    paths:
+      - results.html
+    reports:
+      junit: results.junit.xml

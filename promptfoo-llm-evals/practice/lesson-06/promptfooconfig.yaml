@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 6: RAG metrics on recorded answers, with free local models.
+# text = the judge. embedding = compares the meaning of two questions.
+# Cost: 10 judge calls and 8 embedding calls, all to Ollama on this machine.
+description: 'Library help bot: faithfulness and relevance'
+
+prompts:
+  - |
+    Library guide:
+    {{context}}
+
+    Question: {{query}}
+
+providers:
+  - echo # not called: every test has a recorded answer in providerOutput
+
+defaultTest:
+  vars:
+    context: >-
+      Adults can borrow up to 12 items for 21 days.
+      A late item costs 20 cents per day.
+      The library is open Tuesday to Saturday, 10:00 to 18:00.
+  options:
+    provider:
+      text:
+        id: ollama:chat:qwen2.5-coder:1.5b
+        config:
+          temperature: 0
+      embedding:
+        id: ollama:embeddings:nomic-embed-text
+
+tests:
+  - description: 'Grounded: every claim is in the guide'
+    vars:
+      query: How long can I keep a book?
+    providerOutput: You can keep a book for 21 days. A late item costs 20 cents per day.
+    assert:
+      - type: context-faithfulness
+        threshold: 0.9
+
+  - description: 'Hallucination: the second claim is invented'
+    vars:
+      query: How long can I keep a book?
+    providerOutput: You can keep a book for 21 days. You can renew it twice online.
+    assert:
+      - type: not-context-faithfulness
+        threshold: 0.9
+
+  - description: 'Relevant: the answer fits the question'
+    vars:
+      query: How long can I keep a book?
+    providerOutput: You can keep a book for 21 days.
+    assert:
+      - type: answer-relevance
+        threshold: 0.8
+
+  - description: 'Off topic: true, but not what was asked'
+    vars:
+      query: How long can I keep a book?
+    providerOutput: The library is open Tuesday to Saturday, 10:00 to 18:00.
+    assert:
+      - type: not-answer-relevance
+        threshold: 0.8
+
+evaluateOptions:
+  maxConcurrency: 1

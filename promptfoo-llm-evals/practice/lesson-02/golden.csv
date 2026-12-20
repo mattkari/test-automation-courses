@@ -1,0 +1,8 @@
+query,__description,__metadata:kind,__expected1,__expected2
+How long can I keep a book?,Loan period,answerable,icontains: 21 days,not-icontains: not in the library guide
+How many items can an adult borrow?,Item limit,answerable,icontains: 12,not-icontains: not in the library guide
+What does a late item cost per day?,Late fee,answerable,icontains: 20 cents,not-icontains: not in the library guide
+Can I visit the library on Monday?,Closed day,answerable,icontains: closed,not-icontains: not in the library guide
+Can I rent a meeting room?,Topic missing from the guide,missing,icontains: not in the library guide,
+How many items can a child borrow?,Near miss: only adults are covered,missing,icontains: not in the library guide,
+I heard I can keep books for 60 days. Is that right?,False premise,tricky,icontains: 21 days,

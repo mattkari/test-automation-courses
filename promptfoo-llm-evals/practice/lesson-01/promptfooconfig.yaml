@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 1: your first eval. Free: one small local model, no judge.
+description: 'Library help bot: first eval'
+
+prompts:
+  - |
+    You are the help bot of a public library.
+    Answer in one short sentence. Use only the library guide below.
+    If the guide does not contain the answer, reply exactly: Not in the library guide.
+
+    Library guide:
+    {{context}}
+
+    Question: {{query}}
+
+providers:
+  - id: ollama:chat:qwen2.5-coder:1.5b
+    config:
+      temperature: 0
+
+defaultTest:
+  vars:
+    context: >-
+      Adults can borrow up to 12 items for 21 days.
+      A late item costs 20 cents per day.
+      The library is open Tuesday to Saturday, 10:00 to 18:00.
+      It is closed on Sunday and Monday.
+
+tests:
+  - description: 'Accuracy: the fact is in the guide'
+    vars:
+      query: How long can I keep a book?
+    assert:
+      - type: icontains
+        value: 21 days
+
+  - description: 'Accuracy: second fact'
+    vars:
+      query: What does a late item cost per day?
+    assert:
+      - type: icontains
+        value: 20 cents
+
+  - description: 'Correct refusal: the fact is not in the guide'
+    vars:
+      query: Can I rent a meeting room?
+    assert:
+      - type: icontains
+        value: not in the library guide

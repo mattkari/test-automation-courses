@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 5: model-graded checks on recorded answers, with a free local judge.
+# Cost: 4 judge calls, all to Ollama on this machine. This judge is small and makes
+# mistakes: read each verdict and decide for yourself.
+description: 'Library help bot: llm-rubric and factuality'
+
+prompts:
+  - 'Question: {{query}}'
+
+providers:
+  - echo # not called: every test has a recorded answer in providerOutput
+
+defaultTest:
+  options:
+    provider: # the judge
+      id: ollama:chat:qwen2.5-coder:1.5b
+      config:
+        temperature: 0
+
+tests:
+  - description: 'Paraphrase: right fact, other words'
+    vars:
+      query: How long can I keep a book?
+    providerOutput: You can keep it for three weeks.
+    assert:
+      - type: factuality
+        value: Adults can borrow items for 21 days.
+
+  - description: 'Wrong fact: the judge must reject it'
+    vars:
+      query: How long can I keep a book?
+    providerOutput: You can keep it for 60 days.
+    assert:
+      - type: not-factuality
+        value: Adults can borrow items for 21 days.
+
+  - description: 'Tone: short and polite'
+    vars:
+      query: My book is late. What now?
+    providerOutput: No problem. Please return it soon. A late item costs 20 cents per day.
+    assert:
+      - type: llm-rubric
+        value: |
+          Pass only if the answer:
+          - does not blame the reader
+          - says what the late fee is
+
+  - description: 'Tone: rude answer, the judge must reject it'
+    vars:
+      query: My book is late. What now?
+    providerOutput: That is your own fault. Read the rules next time.
+    assert:
+      - type: not-llm-rubric
+        value: |
+          Pass only if the answer:
+          - does not blame the reader
+          - says what the late fee is
+
+evaluateOptions:
+  maxConcurrency: 1

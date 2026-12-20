@@ -1,0 +1,4 @@
+Adults can borrow up to 12 items for 21 days.
+A late item costs 20 cents per day.
+The library is open Tuesday to Saturday, 10:00 to 18:00.
+It is closed on Sunday and Monday.

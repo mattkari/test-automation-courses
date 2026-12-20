@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 4: deterministic checks on recorded answers. No model is called, so it
+# is free and finishes in seconds. providerOutput replaces the model's answer.
+description: 'Library help bot: deterministic assertions'
+
+prompts:
+  - 'Question: {{query}}'
+
+providers:
+  - echo
+
+tests:
+  - description: 'Text: contains, regex and a forbidden word'
+    vars:
+      query: What does a late item cost?
+    providerOutput: A late item costs 20 cents per day.
+    assert:
+      - type: contains
+        value: 20 cents
+      - type: regex
+        value: '\d+ cents per day'
+      - type: not-icontains
+        value: euro
+
+  - description: 'JSON: valid, right fields, right types'
+    vars:
+      query: How long can I keep a book? Reply as JSON.
+    providerOutput: '{"answer": "21 days", "found": true, "source": "loans"}'
+    assert:
+      - type: is-json
+        value:
+          type: object
+          required: [answer, found, source]
+          properties:
+            answer: { type: string }
+            found: { type: boolean }
+            source: { enum: [loans, fees, hours] }
+
+  - description: 'JSON: the model added a friendly sentence'
+    vars:
+      query: How long can I keep a book? Reply as JSON.
+    providerOutput: 'Sure! {"answer": "21 days", "found": true, "source": "loans"}'
+    assert:
+      - type: contains-json
+      - type: not-is-json
+
+  - description: 'Refusal: our own fixed sentence'
+    vars:
+      query: Can I rent a meeting room?
+    providerOutput: Not in the library guide.
+    assert:
+      - type: equals
+        value: Not in the library guide.
+      - type: not-is-refusal # the built-in patterns do not know our sentence

@@ -1,0 +1,4 @@
+You are a friendly library assistant. Here is some information:
+{{context}}
+
+Question: {{query}}

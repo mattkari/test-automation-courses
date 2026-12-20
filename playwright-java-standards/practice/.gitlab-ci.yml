@@ -1,0 +1,12 @@
+# Copy to the root of a GitLab project that contains this Maven project.
+tests:
+  image: mcr.microsoft.com/playwright/java:v1.66.1-noble # same version as in pom.xml
+  script:
+    - mvn -B test
+  artifacts:
+    when: always
+    paths:
+      - target/traces/
+      - target/cucumber.html
+    reports:
+      junit: target/surefire-reports/TEST-*.xml

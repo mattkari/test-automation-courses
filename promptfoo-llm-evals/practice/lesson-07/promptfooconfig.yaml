@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Lesson 7: test the judge. A person labelled every answer; does the judge agree?
+# Cost: 6 judge calls, all to Ollama on this machine.
+description: 'Calibrate the judge'
+
+outputPath: results.json
+
+prompts:
+  - 'Question: {{query}}'
+
+providers:
+  - echo # not called: every test has a recorded answer in providerOutput
+
+defaultTest:
+  vars:
+    context: >-
+      Adults can borrow up to 12 items for 21 days.
+      A late item costs 20 cents per day.
+      The library is open Tuesday to Saturday, 10:00 to 18:00.
+  options:
+    provider:
+      id: ollama:chat:qwen2.5-coder:1.5b
+      config:
+        temperature: 0
+  assert:
+    - type: llm-rubric
+      value: file://graders/grounded.txt
+
+tests: file://labelled.yaml
+
+evaluateOptions:
+  maxConcurrency: 1
