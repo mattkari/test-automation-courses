@@ -1,0 +1,20 @@
+journey,incidents_6_months,changes_3_months,if_it_fails,likelihood,impact
+Open the application,2,3,Nobody can test anything,4,5
+Sign in,2,2,Nobody can test anything,3,5
+Role access,2,3,Testers with other roles are blocked in several areas,4,4
+Main navigation,3,2,Whole areas cannot be reached,4,4
+Create a case,2,4,Almost all other testing needs a new case,4,5
+Search and open a case,2,1,"Testers cannot reach existing cases, in any area",3,5
+Calculate a price,3,4,"Pricing, submission and payment testing stop",5,5
+Submit a case,2,3,Approval and payment testing stop,4,4
+Assign work,3,1,Team queues and approval testing stop,4,4
+Store documents,3,2,Several areas cannot attach evidence,4,4
+Generate documents,3,3,"Letters, approval and customer contact testing stop",5,4
+Look up a customer,3,1,Case creation and pricing testing work only with old customers,4,4
+Send to payments,1,1,"All downstream testing of paid cases stops, a critical service",2,5
+Sign out,0,1,One small area,1,2
+Notifications,2,1,"One small area, with a workaround",3,2
+Reports,1,2,One small area,2,2
+Reference data,1,1,"One main area, but only when values change",2,3
+User profile,0,1,Minor,1,1
+Audit history,1,1,One small area,2,2

@@ -1,0 +1,33 @@
+# Copy to the root of the GitLab project that holds this Maven project.
+stages:
+  - sanity-deployment
+  - sanity-journeys
+
+.sanity:
+  image: mcr.microsoft.com/playwright/java:v1.66.1-noble # same version as in pom.xml
+  variables:
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" # the image already has the browsers
+  artifacts:
+    when: always
+    expire_in: 7 days # team choice; GitLab keeps the latest pipeline's artifacts longer
+    access: developer
+    paths:
+      - target/cucumber.html
+      - target/traces/
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+
+sit-sanity-stage1:
+  extends: .sanity
+  stage: sanity-deployment
+  script:
+    - mvn -B test "-Dcucumber.filter.tags=@sanity-stage1 and not @quarantine" -Dsurefire.rerunFailingTestsCount=1
+    - sh ci/check-ran.sh 3
+
+# Starts only if every job in the stage before it succeeded.
+sit-sanity-stage2:
+  extends: .sanity
+  stage: sanity-journeys
+  script:
+    - mvn -B test "-Dcucumber.filter.tags=@sanity-stage2 and not @quarantine" -Dsurefire.rerunFailingTestsCount=1
+    - sh ci/check-ran.sh 2
