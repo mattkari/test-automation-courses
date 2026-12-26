@@ -34,7 +34,8 @@ A gate that has never failed has not been tested. The faults change only what yo
 
 | Decision | File |
 | --- | --- |
-| Two stages, tags | `features/`, `.gitlab-ci.yml` |
+| Scenarios in feature folders, selected by tag | `features/` |
+| Two stages | `.gitlab-ci.yml` |
 | Trigger from the deployment project | `ci/deploy-project.gitlab-ci.yml` |
 | Did enough scenarios run? | `ci/check-ran.sh` |
 | Hook order, trace, screenshot | `support/SanityHooks.java` |
@@ -43,6 +44,10 @@ A gate that has never failed has not been tested. The faults change only what yo
 | Business assertions | `steps/JourneySteps.java` |
 
 S06 is in quarantine and flaky on purpose. Lesson 9 asks you to fix it.
+
+## After moving or renaming a feature file
+
+Run `mvn clean` once. Maven leaves the old copy in `target/`, so the scenario runs twice. `ci/run-gate.sh` does this for you.
 
 ## If a test fails and you changed nothing
 
