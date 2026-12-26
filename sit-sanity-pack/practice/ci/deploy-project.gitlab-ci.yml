@@ -1,0 +1,24 @@
+# Belongs in the project that deploys the application, not in this one.
+stages:
+  - deploy
+  - verify
+  - regression
+
+deploy-sit:
+  stage: deploy
+  script:
+    - echo "your deployment, with its health checks"
+
+run-sit-sanity:
+  stage: verify
+  trigger:
+    project: my-group/ui-automation # replace with the real path
+    branch: main
+    strategy: mirror # GitLab 18.2 or newer; on older versions use depend
+  allow_failure: true # trial period only: delete this line to switch the gate on
+
+run-regression:
+  stage: regression
+  trigger:
+    project: my-group/ui-regression # replace with the real path
+    strategy: mirror

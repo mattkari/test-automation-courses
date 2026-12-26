@@ -1,0 +1,17 @@
+id,run,result,cause
+DEMO-T13,8,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T13,19,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T15,8,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T15,19,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T17,8,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T17,19,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T24,11,fail,Defect: wrong rate table deployed (fixed in the next build)
+DEMO-T25,11,fail,Defect: wrong rate table deployed (fixed in the next build)
+DEMO-T27,11,fail,Defect: wrong rate table deployed (fixed in the next build)
+DEMO-T31,8,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T31,19,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T32,8,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T32,11,fail,Defect: wrong rate table deployed (fixed in the next build)
+DEMO-T32,19,fail,Defect: values were lost when saving (fixed in the next build)
+DEMO-T44,12,retry,Environment: the customer service was being restarted
+DEMO-T53,4,fail,Environment: the report server was full
