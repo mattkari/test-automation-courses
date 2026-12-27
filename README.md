@@ -48,4 +48,8 @@ snippets in the Python course were not compiled.
 
 The pages are plain HTML, so there is nothing to build: open `index.html` in any course folder.
 
-© 2026 Matt Karimov. All rights reserved.
+## Licence
+
+The SIT sanity pack course (`sit-sanity-pack/`) is open source under the [MIT licence](sit-sanity-pack/LICENSE). It also has [its own repository](https://github.com/mattkari/sit-sanity-pack).
+
+Everything else: © 2026 Matt Karimov. All rights reserved.
