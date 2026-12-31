@@ -1,0 +1,61 @@
+id,last_check,proves_result
+DEMO-T01,No server errors while the page loads,yes
+DEMO-T02,The newest news item from the test data,yes
+DEMO-T03,The name of the signed-in user,yes
+DEMO-T04,The sign-in form is visible,no
+DEMO-T05,"The error text, and no session",yes
+DEMO-T06,"The sixth sign-in is refused, with the right password too",yes
+DEMO-T07,The exact menu list for each key role,yes
+DEMO-T08,"The approval menu, for one role",yes
+DEMO-T09,Every field is read-only,yes
+DEMO-T10,A known record on every main page,yes
+DEMO-T11,The heading of each page,no
+DEMO-T12,The same filters after going back,yes
+DEMO-T13,All values after a reload,yes
+DEMO-T14,"The message ""Case saved"" appears",no
+DEMO-T15,The required values after a reload,yes
+DEMO-T16,The error text at each empty field,yes
+DEMO-T17,"The saved type, for twelve types",yes
+DEMO-T18,The copied values and a new case ID,yes
+DEMO-T19,The fields of a known record,yes
+DEMO-T20,The known cases of one customer,yes
+DEMO-T21,The known partial matches,yes
+DEMO-T22,"The order of rows, for every column",yes
+DEMO-T23,The ID of the last opened case,yes
+DEMO-T24,The exact price for a fixed input,yes
+DEMO-T25,The exact price for a fixed input,yes
+DEMO-T26,"Some price is visible, any price",no
+DEMO-T27,The exact discount for each group,yes
+DEMO-T28,The new exact price after a date change,yes
+DEMO-T29,"The status ""Needs approval""",yes
+DEMO-T30,The saved status after a reload,yes
+DEMO-T31,The status of a case from another scenario,yes
+DEMO-T32,"The status at each step, and the payment",yes
+DEMO-T33,"The status ""Withdrawn"" after a reload",yes
+DEMO-T34,"The error text, and the old status",yes
+DEMO-T35,The case in the list of the receiver,yes
+DEMO-T36,The case in the list of the team,yes
+DEMO-T37,Fifty cases in the new list,yes
+DEMO-T38,The content of the document,yes
+DEMO-T39,"The message ""Upload complete"" appears",no
+DEMO-T40,"The error text, and no new document",yes
+DEMO-T41,The name and values in the letter,yes
+DEMO-T42,The preview shows the case number,yes
+DEMO-T43,The list has at least one row,no
+DEMO-T44,The fields of the known customer,yes
+DEMO-T45,The known customers of one postcode,yes
+DEMO-T46,"The hint text, and an empty list",yes
+DEMO-T47,The case and its amount in the queue,yes
+DEMO-T48,"The heading ""Payments"" is visible",no
+DEMO-T49,"The status ""Payment rejected"" on the case",yes
+DEMO-T50,The sign-in form instead of the page,yes
+DEMO-T51,The message in the inbox of the user,yes
+DEMO-T52,The unread counter goes down,yes
+DEMO-T53,The totals in the exported file,yes
+DEMO-T54,Only rows of the chosen team,yes
+DEMO-T55,The new type can be chosen in a case,yes
+DEMO-T56,The inactive type is not in the list,yes
+DEMO-T57,The menu text in the new language,yes
+DEMO-T58,The new picture after a reload,yes
+DEMO-T59,The old and new value in the history,yes
+DEMO-T60,The rows in the exported file,yes

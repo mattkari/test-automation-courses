@@ -1,0 +1,5 @@
+# Rename this file to CODEOWNERS and replace OWNER-NAME with real accounts or teams.
+# Together with a branch rule, a change to these files then needs the approval of the owner.
+/areas.csv                    @OWNER-NAME
+/cuts/approved-cuts.csv       @OWNER-NAME
+/.github/                     @OWNER-NAME

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regression pack course</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body><main>
+<h1>Shaping an existing regression pack</h1>
+<p class="lede">Fourteen short lessons and one working project. Decide what to keep, what to cut and what to run, with reasons you can defend.</p>
+<p>Stack: Playwright for Java, Cucumber 7 on JUnit 5, PicoContainer, Maven, Python 3 and GitHub Actions. The application at work stays [TBC]. The project tests a public demo shop.</p>
+<p>Start on 20 January 2027. Take one lesson an evening, with its exercise. Lessons 9, 12 and 14 have the longest exercises.</p>
+<p>Claims carry a label: <span class="lab">Source</span> means that you can point at the sentence, <span class="lab">Inference</span> is a step from a source to our case, and <span class="lab">Team choice</span> has no source behind it.</p>
+<h2>Lessons</h2>
+<ol class="lessons">
+<li><a href="lessons/0001-pack-run-and-core.html">Pack, run and core</a><br><span class="soft">Three words, one running project, and why the core is not the sanity pack.</span></li>
+<li data-ex="EVID-2"><a href="lessons/0002-what-the-research-proves.html">What the research proves</a><br><span class="soft">Selection, prioritisation and minimisation, and the evidence against two of our decisions.</span></li>
+<li><a href="lessons/0003-inventory-and-area-tags.html">The inventory and the area tags</a><br><span class="soft">List what you have, and tag every scenario with the area it protects.</span></li>
+<li data-ex="MAP-2"><a href="lessons/0004-the-area-map.html">The area map and its owner</a><br><span class="soft">One small file translates the words on a ticket into tags. It needs a name next to it.</span></li>
+<li><a href="lessons/0005-choosing-the-core.html">Choosing the core by risk</a><br><span class="soft">Five of 25 scenarios run every time. How to choose them, and how to keep the list short.</span></li>
+<li><a href="lessons/0006-from-ticket-to-run.html">From a ticket to a run</a><br><span class="soft">One command: the chosen areas, the reason and the expected number of scenarios.</span></li>
+<li data-ex="FALL-2"><a href="lessons/0007-when-in-doubt-run-everything.html">When in doubt, run everything</a><br><span class="soft">No area, an unknown area, a typing error, an empty area: four ways into the whole pack.</span></li>
+<li><a href="lessons/0008-prove-that-it-ran.html">Prove that it ran</a><br><span class="soft">A gate that compares the expected number with what really ran: not too few, not too many.</span></li>
+<li data-ex="CUT-2"><a href="lessons/0009-cut-with-a-name.html">What may leave the pack</a><br><span class="soft">A script flags candidates, a person decides, and the reason stays on record.</span></li>
+<li><a href="lessons/0010-three-moments-in-the-pipeline.html">Three moments in the pipeline</a><br><span class="soft">Pull request, merge, release. What runs when, in two GitHub Actions workflows.</span></li>
+<li data-ex="SAFE-2"><a href="lessons/0011-a-pipeline-that-trusts-nobody.html">A pipeline that trusts nobody</a><br><span class="soft">Untrusted text, few permissions, a time limit, and fixed versions of other people’s code.</span></li>
+<li><a href="lessons/0012-triage-a-red-run.html">Triage a red run</a><br><span class="soft">Product defect, version difference, data, environment or broken test: six real red results to sort.</span></li>
+<li data-ex="MISS-2"><a href="lessons/0013-what-the-selection-missed.html">What the selection missed</a><br><span class="soft">The same shop, the whole pack: five more documented defects that the ticket did not point to.</span></li>
+<li data-ex="PRESENT-2"><a href="lessons/0014-keep-it-and-defend-it.html">Keep it alive, and defend it</a><br><span class="soft">Five numbers with a reaction, three open questions, and ten minutes in front of the team.</span></li>
+</ol>
+<h2>Practice and reference</h2>
+<ul>
+<li>Practice project: 24 scenarios, the selection scripts and two workflows, in the <code>practice/</code> folder. Start with its <code>README.md</code>.</li>
+<li><a href="review.html">Mixed review</a>: eight random questions from all lessons. Try it a few days after a lesson.</li>
+<li><a href="reference/decisions.html">All decisions</a>: every decision in full, the evidence against them, and the ones you wrote.</li>
+<li><a href="reference/cheat-sheet.html">Cheat sheet</a>: commands, tags and rules on one page.</li>
+<li><a href="reference/selection-checklist.html">Selection checklist</a>: for your own suite. One page to print.</li>
+<li><a href="reference/interview-questions.html">Interview questions</a>: questions to answer aloud.</li>
+<li><a href="reference/glossary.html">Glossary</a>: the words of this course.</li>
+<li><a href="../sit-sanity-pack/index.html">The sanity pack course</a>: risk scoring, tags, flaky tests and gates. This course links to it where it helps. You do not have to finish it first.</li>
+</ul>
+</main>
+<script src="assets/my-decisions.js"></script>
+</body></html>

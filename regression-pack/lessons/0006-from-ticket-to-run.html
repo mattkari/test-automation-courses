@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 6: From a ticket to a run</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body><main>
+<nav><a href="../index.html">All lessons</a> · Lesson 6 of 14 · <a href="../reference/cheat-sheet.html">Cheat sheet</a> · <a href="../reference/glossary.html">Glossary</a> · <a href="../reference/decisions.html">All decisions</a></nav>
+
+<h1>From a ticket to a run</h1>
+<p class="lede">A selection you cannot explain is a guess. So the script prints its reasons, and one number that will matter later.</p>
+<p>The recommendation: the ticket is a small file in the branch. One script reads it and prints the areas, the reasons and the expected count.</p>
+<h2>The ticket</h2>
+<pre><code>{
+  "key": "SHOP-214",
+  "summary": "Quantity buttons on the product page and a new cart table",
+  "areas": ["Product", "Cart"]
+}</code></pre>
+<p>At work, the areas come from a field on the real ticket. Here they are in <code>tickets/current.json</code>, so that you can see every step.</p>
+
+<h2>Try it on paper first</h2>
+<p>Tick areas as on a ticket. Guess the number before you look.</p>
+<div class="runpicker"></div>
+
+<h2>The rule in code</h2>
+<pre><code>tags = [area_map[name]["tag"] for name in chosen]
+"filter":   f"({' or '.join(tags + [CORE])}) and not {QUARANTINE}"
+"expected": count(pack, tags + [CORE])</code></pre>
+<p>The filter goes to Cucumber: <code>(@area-product or @area-cart or @core) and not @quarantine</code>. <span class="lab">Source</span> Tag expressions with <code>and</code>, <code>or</code> and <code>not</code> are standard (<a href="https://cucumber.io/docs/cucumber/api/">Cucumber reference</a>).</p>
+<p>The number is counted by Python, from the feature files. Cucumber will count again when it runs. Two programs that count in two ways can catch each other's mistakes. That is lesson 8.</p>
+
+<h2>Why 3 + 5 + 5 is 11</h2>
+<p>Two of the five core scenarios are in the cart. They run once, so they count once. In Python, <code>&amp;</code> between two sets gives what they share:</p>
+<pre><code>if scenario["tags"] &amp; set(wanted_tags)     # at least one tag in common</code></pre>
+<p>In Java you would write <code>!Collections.disjoint(a, b)</code>.</p>
+
+<h2>An old ticket is a trap</h2>
+<p>The file stays in the repository after the merge. The next branch could use it by mistake and run the wrong areas, all green. So the script compares the key with the branch name:</p>
+<pre class="bad"><code>RUN: the whole pack
+  reason: ticket "SHOP-214" does not belong to branch "feature/SHOP-300-search"</code></pre>
+<p><span class="lab">Team choice</span> This check is my addition. The brief does not have it.</p>
+
+<h2>Check yourself</h2>
+<p>Answer from memory, without scrolling up.</p>
+<fieldset class="q"><p>1. Areas with 4 and 2 scenarios, a core of 5, one shared. How many run?</p>
+<button data-right data-why="4 + 2 + 5 - 1.">Ten scenarios</button>
+<button data-why="You counted the shared one twice.">Eleven scenarios</button>
+<button data-why="The core is missing.">Six scenarios</button>
+</fieldset>
+<fieldset class="q"><p>2. Why does Python count, and not only Cucumber?</p>
+<button data-why="It does, in its report.">Cucumber cannot count any scenarios</button>
+<button data-why="Speed is not the reason.">Python is faster at counting</button>
+<button data-right data-why="And then somebody looks.">Two counts can disagree visibly</button>
+</fieldset>
+<fieldset class="q"><p>3. The branch is for SHOP-300, the file says SHOP-214. What runs?</p>
+<button data-why="They have nothing to do with this change.">Only the areas of SHOP-214</button>
+<button data-right data-why="The ticket does not fit, so the script does not trust it.">The whole pack of scenarios</button>
+<button data-why="That would look like a tested change.">The core and nothing else</button>
+</fieldset>
+<fieldset class="q"><p>4. From lesson 4: where does the script learn the tag of an area?</p>
+<button data-right data-why="One row for each area.">From the area map</button>
+<button data-why="The ticket only has the name.">From the ticket text</button>
+<button data-why="The folder name is not used.">From the feature folder</button>
+</fieldset>
+
+<h2>Exercise</h2>
+<p>Write a ticket for a change you know from a real shop, for example "Guests can save a cart". Copy <code>tickets/current.json</code> to <code>tickets/my-ticket.json</code>, choose the areas, and predict the number. Then run:</p>
+<pre><code>python3 scripts/select_run.py tickets/my-ticket.json</code></pre>
+<p>Now show the ticket to somebody, or to me in the chat. Do they choose the same areas? If not, you have just met the weakness of lesson 2.</p>
+
+<h2>The decision for your team</h2>
+<div class="rule" id="PICK-1">
+<p class="statement"><strong>PICK-1.</strong> The run is the areas on the ticket plus the core. The script prints each area, the reason and the expected number of scenarios.</p>
+<dl>
+<dt>Why</dt><dd>Anyone can check the choice in ten seconds, before the tests start.</dd>
+<dt>Source</dt><dd>Tag expressions: <a href="https://cucumber.io/docs/cucumber/api/">Cucumber reference</a>. An impact analysis first: <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">CTFL 2.2.3</a> advises it. Areas from the ticket: Team choice, settled in the brief</dd>
+<dt>They will say</dt><dd>"The git diff knows better what changed."</dd>
+<dt>You answer</dt><dd>It knows which files changed, not which customer journeys. A tool could link the two. We do not have one, and lesson 13 shows what that costs.</dd>
+</dl>
+</div>
+
+<h2>Read next</h2>
+<p>Primary source: <a href="https://cucumber.io/docs/cucumber/api/">Cucumber reference</a>, the section "Tag expressions".</p>
+<p>Anything unclear, or different in your team? Ask me in the chat. I'm your teacher for this course, so bring real examples, without employer names.</p>
+
+<p>Next: <a href="0007-when-in-doubt-run-everything.html">Lesson 7: When in doubt, run everything</a>.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/run-picker.js"></script>
+</body></html>

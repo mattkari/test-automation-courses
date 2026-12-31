@@ -1,0 +1,46 @@
+# Before the merge: the areas on the ticket, plus the core.
+name: Regression run
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read # everything that is not listed here is "none"
+
+# One run at a time for all pull requests, because the demo shop is shared.
+# With an application of your own, add the number of the pull request to the group.
+concurrency:
+  group: regression-run
+  cancel-in-progress: true # a newer push makes the older run useless
+
+jobs:
+  regression-run:
+    # Our own runner: the shop refuses GitHub's machines. See runner/README.md.
+    runs-on: [self-hosted, regression-pack]
+    timeout-minutes: 20 # the default is 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # nothing here pushes to the repository
+      - name: Test the scripts and the tags
+        run: python3 -m unittest discover -s scripts/tests
+      - name: Check the record of approved cuts
+        run: python3 scripts/check_cuts.py
+      - name: Select, run and check
+        env:
+          SHOP: with-bugs # stands for the build of the feature branch
+          WORKERS: "1"
+          BRANCH_NAME: ${{ github.head_ref }} # untrusted text: only ever as a variable
+        run: sh scripts/run_regression.sh tickets/current.json
+      - name: Keep the evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: regression-run
+          path: |
+            out/
+            target/cucumber.html
+            target/traces/
+          if-no-files-found: ignore
+          retention-days: 7 # team choice

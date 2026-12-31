@@ -1,0 +1,5 @@
+{
+  "key": "SHOP-214",
+  "summary": "Quantity buttons on the product page and a new cart table",
+  "areas": ["Product", "Cart"]
+}
