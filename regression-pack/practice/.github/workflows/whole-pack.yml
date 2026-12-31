@@ -1,0 +1,49 @@
+# After every merge to main, and by hand before a release: the whole pack.
+name: Whole pack
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why do you run it? For example, release 5.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# A run that has started always finishes. A waiting run is replaced by a newer one.
+concurrency:
+  group: whole-pack
+  cancel-in-progress: false
+
+jobs:
+  whole-pack:
+    # Our own runner: the shop refuses GitHub's machines. See runner/README.md.
+    runs-on: [self-hosted, regression-pack]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the scripts and the tags
+        run: python3 -m unittest discover -s scripts/tests
+      - name: Run and check the whole pack
+        env:
+          SHOP: normal
+          WORKERS: "1"
+          REASON: ${{ inputs.reason || 'merge to main' }} # typed by a person: only ever as a variable
+        run: sh scripts/run_regression.sh whole "$REASON"
+      - name: Keep the evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: whole-pack
+          path: |
+            out/
+            target/cucumber.html
+            target/traces/
+          if-no-files-found: ignore
+          retention-days: 7

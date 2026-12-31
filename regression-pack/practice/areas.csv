@@ -1,0 +1,10 @@
+area,tag,owner
+Navigation,@area-navigation,[name]
+Search,@area-search,[name]
+Catalogue,@area-catalogue,[name]
+Product,@area-product,[name]
+Cart,@area-cart,[name]
+Checkout,@area-checkout,[name]
+Account,@area-account,[name]
+Contact,@area-contact,[name]
+Rentals,@area-rentals,[name]

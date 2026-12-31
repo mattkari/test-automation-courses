@@ -1,0 +1,14 @@
+scenario,class,defect,evidence
+Product page - The plus and minus buttons change the quantity,product defect,40,The quantity stays 1 after plus and plus and minus
+Cart - The shop confirms that a product was added,product defect,43,"The shop says ""Oeps, something went wrong."" but the product is in the cart"
+Cart - The line total is right for several pieces,product defect,8,"The line shows $00.00, the cart total below it is right"
+Cart - A removed product leaves the cart,product defect,7,The product is still there after the red button was pressed
+Account - A customer signs in and sees their own name,product defect,32,"The menu says ""User Data not found"""
+Product page - The product page shows the chosen product and its price,broken test,,The page has a second h1 from a banner. Name and price are right
+Account - The profile shows the first and last name in the right fields,product defect,36,First name is Doe and last name is Jane
+Navigation - The Home link opens the product overview,product defect,29,The Home link opens the contact page
+Contact form - The subject list offers only real subjects,product defect,60,"The list offers ""Error 101"" and ""Error 202"""
+Catalogue - The price limit hides more expensive products,product defect,27,A product for $48.41 is shown with a limit of $40
+Catalogue - Sorting by price puts the products in order - Examples - Example #1.1,product defect,2,Low to high shows high to low
+Catalogue - Sorting by price puts the products in order - Examples - Example #1.2,product defect,2,High to low shows low to high
+Search - Searching for a full name finds only that product,version difference,,"The older shop finds every product with one of the words. No documented defect. Ask the product owner"

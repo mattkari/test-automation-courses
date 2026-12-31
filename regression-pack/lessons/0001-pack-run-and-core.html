@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1: Pack, run and core</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body><main>
+<nav><a href="../index.html">All lessons</a> · Lesson 1 of 14 · <a href="../reference/cheat-sheet.html">Cheat sheet</a> · <a href="../reference/glossary.html">Glossary</a> · <a href="../reference/decisions.html">All decisions</a></nav>
+
+<h1>Pack, run and core</h1>
+<p class="lede">Teams argue about "the regression" and mean three different things. Give each thing its own word, and half of the argument is gone.</p>
+<p>Open a terminal. Start with the project, then look at the words.</p>
+<pre><code>cd practice
+python3 scripts/select_run.py tickets/current.json</code></pre>
+<p>No browser opens. The script reads a change ticket and answers one question: what do we run?</p>
+<pre class="good"><code>TICKET: "SHOP-214" "Quantity buttons on the product page and a new cart table"
+RUN: the areas on the ticket, plus the core
+  Product        3 scenarios   on the ticket
+  Cart           5 scenarios   on the ticket
+  Core           5 scenarios   in every run, 2 already counted above
+EXPECTED: 11 of 25 scenarios</code></pre>
+
+<h2>The three words</h2>
+<table>
+<tr><th>Word</th><th>Meaning</th><th>Here</th></tr>
+<tr><td><strong>Regression pack</strong></td><td>Every scenario the team has decided to keep and maintain for regression testing</td><td>25</td></tr>
+<tr><td><strong>Regression run</strong></td><td>The part of the pack selected and executed for one change</td><td>11 for this ticket</td></tr>
+<tr><td><strong>Regression core</strong></td><td>The fixed list of high-risk scenarios in every run, whatever changed</td><td>5</td></tr>
+</table>
+<p><span class="lab">Team choice</span> These words are the brief's. ISTQB has a definition of the activity, not of these three lists: regression testing "confirms that no adverse consequences have been caused by a change" (<a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">CTFL 2.2.3</a>). <span class="lab">Source</span></p>
+<p>The same section separates it from <strong>confirmation testing</strong>, which "confirms that an original defect has been successfully fixed". So a ticket needs both: a test of the change itself, and the regression run for everything else. This course is about the second.</p>
+
+<h2>The core is not the sanity pack</h2>
+<table>
+<tr><th></th><th>Sanity pack</th><th>Regression core</th></tr>
+<tr><td>Question</td><td>Can testing start?</td><td>Did we break something expensive?</td></tr>
+<tr><td>Runs</td><td>After a deployment</td><td>In every regression run</td></tr>
+<tr><td>Red means</td><td>Testing stops</td><td>Triage, then a decision about the change</td></tr>
+</table>
+<p>A wrong discount does not stop testing, so it is not a sanity test. It is a serious regression, so it can be in the core. In the project, scenario R14 (the line total) is core only, R02 (the category menu) is sanity only, and R19 (sign in) is both. The sanity side is in <a href="../../sit-sanity-pack/lessons/0001-what-the-pack-decides.html">lesson 1 of the sanity course</a>.</p>
+
+<h2>Check yourself</h2>
+<p>Answer from memory, without scrolling up.</p>
+<fieldset class="q"><p>1. The team keeps 25 scenarios and runs 11 for a ticket. What is the 11?</p>
+<button data-right data-why="Selected for one change, and gone after it.">The regression run</button>
+<button data-why="The pack is all 25.">The regression pack</button>
+<button data-why="The core is the same for every ticket.">The regression core</button>
+</fieldset>
+<fieldset class="q"><p>2. A wrong discount appears after a change. Where does its test belong?</p>
+<button data-why="Testing can go on with a wrong discount.">In the sanity pack</button>
+<button data-right data-why="Serious, but it does not stop testing.">In the regression core</button>
+<button data-why="Then a serious regression could slip through any run.">Outside both the lists</button>
+</fieldset>
+<fieldset class="q"><p>3. A defect is fixed. Which test shows that the fix works?</p>
+<button data-why="That one looks for side effects.">A regression test</button>
+<button data-why="That one asks whether testing can start.">A sanity test</button>
+<button data-right data-why="ISTQB keeps the two apart, and so should your ticket.">A confirmation test</button>
+</fieldset>
+<fieldset class="q"><p>4. Which statement about the regression core is true?</p>
+<button data-why="The run changes. The core does not.">It changes with every ticket</button>
+<button data-right data-why="That is its whole purpose.">It runs with every ticket</button>
+<button data-why="It is a small part of it.">It replaces the whole pack</button>
+</fieldset>
+
+<h2>Exercise</h2>
+<p>Set up the terminal once (see "Run it" in <code>practice/README.md</code>), then run the whole pack on the normal shop. It takes about two minutes.</p>
+<pre><code>sh scripts/run_regression.sh whole "my first run"</code></pre>
+<p>Then list the pack and find the lists by their tags:</p>
+<pre><code>python3 scripts/read_pack.py | grep @core
+python3 scripts/read_pack.py | grep @sanity</code></pre>
+<p>Which scenarios are on both lists? Say for one of them, in a sentence, why it earns both tags.</p>
+<details><summary>Show the answer</summary><p>R03 (search finds a product) and R19 (sign in). If nobody can sign in, testing stops, and customers are lost too. So it is a sanity check and a high risk.</p></details>
+
+<h2>The decision for your team</h2>
+<div class="rule" id="WORDS-1">
+<p class="statement"><strong>WORDS-1.</strong> We use three words: the pack is what we keep, the run is what we execute for one change, and the core is in every run.</p>
+<dl>
+<dt>Why</dt><dd>A sentence such as "regression is green" is worthless until everyone knows which of the three it means.</dd>
+<dt>Source</dt><dd>The activity: <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">CTFL v4.0.1, section 2.2.3</a>. The three words: Team choice</dd>
+<dt>They will say</dt><dd>"It is all just regression."</dd>
+<dt>You answer</dt><dd>Then tell me what was green this morning: 25 scenarios, 11 or 5?</dd>
+</dl>
+</div>
+
+<h2>Read next</h2>
+<p>Primary source: <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">ISTQB CTFL v4.0.1</a>, section 2.2.3, "Confirmation Testing and Regression Testing" (pages 30 and 31). Less than a page.</p>
+<p>Anything unclear, or different in your team? Ask me in the chat. I'm your teacher for this course, so bring real examples, without employer names.</p>
+
+<p>Next: <a href="0002-what-the-research-proves.html">Lesson 2: What the research proves</a>.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+</body></html>

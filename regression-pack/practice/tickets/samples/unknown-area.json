@@ -1,0 +1,5 @@
+{
+  "key": "SHOP-204",
+  "summary": "Move the discount rules",
+  "areas": ["Cart", "Discounts"]
+}

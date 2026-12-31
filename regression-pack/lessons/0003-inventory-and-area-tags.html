@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3: The inventory and the area tags</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body><main>
+<nav><a href="../index.html">All lessons</a> · Lesson 3 of 14 · <a href="../reference/cheat-sheet.html">Cheat sheet</a> · <a href="../reference/glossary.html">Glossary</a> · <a href="../reference/decisions.html">All decisions</a></nav>
+
+<h1>The inventory and the area tags</h1>
+<p class="lede">You cannot choose from a suite that nobody has listed. The list is quick. The tags are the real work.</p>
+<p>The recommendation: put one area tag at the top of each feature file, and let a test fail when a scenario has none.</p>
+<h2>1. List the scenarios</h2>
+<p>For a suite at work, let Cucumber list its own scenarios with a dry-run. <a href="../../sit-sanity-pack/lessons/0006-finding-the-pack-in-an-existing-suite.html">Lesson 6 of the sanity course</a> shows the command and its one danger. In this project a small Python script reads the feature files directly:</p>
+<pre><code>python3 scripts/read_pack.py</code></pre>
+<p>Both ways must agree. I compared them on this project: 25 and 25.</p>
+
+<h2>2. Give each scenario an area</h2>
+<p>An area is a part of the application that a ticket can name, such as Cart. Tag the Feature:</p>
+<pre class="good"><code>@area-cart
+Feature: Cart
+
+  @R14 @core
+  Scenario: The line total is right for several pieces</code></pre>
+<p><span class="lab">Source</span> Tags on a Feature "will be inherited" by its scenarios (<a href="https://cucumber.io/docs/cucumber/api/">Cucumber reference</a>).</p>
+<p>That is the opposite of the rule for <code>@sanity</code> and <code>@core</code>, which belong on the scenario (<a href="../../sit-sanity-pack/lessons/0007-tags-or-a-folder.html">lesson 7 there</a>). The reason is simple. Everything in the cart feature is about the cart, also the scenario that someone adds next month. Not everything in it is high risk. <span class="lab">Inference</span></p>
+
+<h2>3. Guard the tags</h2>
+<p>A scenario without an area tag is invisible: no ticket will ever select it. Only the whole pack still runs it. So a unit test reads the real feature files:</p>
+<pre><code>python3 -m unittest discover -s scripts/tests</code></pre>
+<p>It fails if an area tag is missing, or if it is not on the area map. The pipeline runs it first, because it needs no browser and less than a second.</p>
+
+<h2>Python for a Java reader</h2>
+<table>
+<tr><th>In <code>read_pack.py</code></th><th>In Java</th></tr>
+<tr><td><code>scenarios = []</code> and <code>.append(...)</code></td><td><code>List</code> and <code>add</code></td></tr>
+<tr><td><code>{"name": ..., "tags": ...}</code></td><td>A small <code>Map</code>. A record would be the tidy version</td></tr>
+<tr><td><code>feature_tags | waiting_tags</code></td><td>The union of two <code>Set</code>s</td></tr>
+<tr><td><code>if __name__ == "__main__":</code></td><td><code>main</code>, but only when you start this file</td></tr>
+</table>
+<p>One limit: this reader stops with an error at the Gherkin keyword <code>Rule</code>. A wrong count is worse than no count.</p>
+
+<h2>Check yourself</h2>
+<p>Answer from memory, without scrolling up.</p>
+<fieldset class="q"><p>1. A new scenario has no area tag. What happens on tickets?</p>
+<button data-why="Only the core does that.">It runs on each ticket</button>
+<button data-right data-why="Only the whole pack still finds it.">It runs on no ticket</button>
+<button data-why="Nothing stops. That is the danger.">It stops on any ticket</button>
+</fieldset>
+<fieldset class="q"><p>2. Why does the area tag go on the Feature?</p>
+<button data-right data-why="A new scenario gets it for free.">It is true for every scenario</button>
+<button data-why="Tags do not change the speed.">It is faster for the browser</button>
+<button data-why="Cucumber accepts tags in both places.">It is required by Cucumber itself</button>
+</fieldset>
+<fieldset class="q"><p>3. Why does @core not go on the Feature?</p>
+<button data-why="It accepts as many as you like.">Cucumber would refuse a second tag</button>
+<button data-why="They can. That is why it needs a rule.">Features cannot have a core tag</button>
+<button data-right data-why="The whole file would join every run.">Its scenarios have different risk levels</button>
+</fieldset>
+<fieldset class="q"><p>4. A scenario outline has two example rows. How does it count?</p>
+<button data-why="Cucumber runs each row.">As one scenario</button>
+<button data-right data-why="So the pack has 24 scenarios in the files and counts 25.">As two scenarios</button>
+<button data-why="The first row only holds the names.">As three scenarios</button>
+</fieldset>
+
+<h2>Exercise</h2>
+<p>Break the tags, and see who notices.</p>
+<ol>
+<li>In <code>features/contact/contact.feature</code>, change <code>@area-contact</code> to <code>@area-contakt</code>.</li>
+<li>Run <code>python3 scripts/select_run.py tickets/samples/one-area.json</code>. What does it choose, and why?</li>
+<li>Run the unit tests. Read the message.</li>
+<li>Undo the change with <code>git checkout</code>.</li>
+</ol>
+<details><summary>Show what happens</summary><p>The area Contact now has no scenarios, so the selector runs the whole pack and warns you. The unit test names both scenarios and says that the tag is not in <code>areas.csv</code>.</p></details>
+
+<h2>The decision for your team</h2>
+<div class="rule" id="TAG-1">
+<p class="statement"><strong>TAG-1.</strong> Every feature file has one area tag at the top, and a unit test fails when a scenario has no area or an unknown one.</p>
+<dl>
+<dt>Why</dt><dd>A scenario without an area is never selected, and nobody sees it.</dd>
+<dt>Source</dt><dd>Inheritance and tag expressions: <a href="https://cucumber.io/docs/cucumber/api/">Cucumber reference</a>. One tag for each file, and the unit test: Team choice</dd>
+<dt>They will say</dt><dd>"Our features do not match the areas on the tickets."</dd>
+<dt>You answer</dt><dd>Then a scenario may carry a second area tag. The script counts it once. If most need two, the areas are cut in the wrong place.</dd>
+</dl>
+</div>
+
+<h2>Read next</h2>
+<p>Primary source: <a href="https://cucumber.io/docs/cucumber/api/">Cucumber reference</a>, the sections "Tags" and "Tag inheritance".</p>
+<p>Anything unclear, or different in your team? Ask me in the chat. I'm your teacher for this course, so bring real examples, without employer names.</p>
+
+<p>Next: <a href="0004-the-area-map.html">Lesson 4: The area map and its owner</a>.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+</body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 13: What the selection missed</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body><main>
+<nav><a href="../index.html">All lessons</a> · Lesson 13 of 14 · <a href="../reference/cheat-sheet.html">Cheat sheet</a> · <a href="../reference/glossary.html">Glossary</a> · <a href="../reference/decisions.html">All decisions</a></nav>
+
+<h1>What the selection missed</h1>
+<p class="lede">The selected run found five defects. It was complete, and every step worked as designed. It also missed five.</p>
+<p>The recommendation: after each whole run, compare it with the selected run. Every failure that only the whole pack found gets a question: what should have selected it?</p>
+<pre><code>python3 scripts/compare_runs.py out/reports/selected-with-bugs.xml \
+    out/reports/whole-with-bugs.xml triage/with-bugs-model.csv</code></pre>
+
+<h2>The result</h2>
+<table>
+<tr><th></th><th>Selected run</th><th>Whole pack</th></tr>
+<tr><td>Scenarios</td><td>11</td><td>25</td></tr>
+<tr><td>Failed</td><td>6</td><td>13</td></tr>
+<tr><td>Documented defects found</td><td>5</td><td>10</td></tr>
+<tr><td>Test time on a Raspberry Pi</td><td>about 35 s</td><td>70 to 76 s</td></tr>
+</table>
+<p>Measured on 31 December 2026, with two browsers.</p>
+<table>
+<tr><th>Defect</th><th>Found by</th><th>Area</th></tr>
+<tr><td>40: plus and minus do nothing</td><td>Selected run</td><td>Product, on the ticket</td></tr>
+<tr><td>43: "Oeps, something went wrong", but the product is in the cart</td><td>Selected run</td><td>Cart, on the ticket</td></tr>
+<tr><td>8: the total of a line is $00.00</td><td>Selected run</td><td>Cart, and core</td></tr>
+<tr><td>7: a product cannot be removed</td><td>Selected run</td><td>Cart, on the ticket</td></tr>
+<tr><td>32: "User Data not found" instead of the name</td><td>Selected run</td><td>Account, <strong>only because it is core</strong></td></tr>
+<tr><td>2: sorting works the wrong way round</td><td>Whole pack only</td><td>Catalogue</td></tr>
+<tr><td>27: the highest price is ignored</td><td>Whole pack only</td><td>Catalogue</td></tr>
+<tr><td>29: the Home link opens the contact page</td><td>Whole pack only</td><td>Navigation</td></tr>
+<tr><td>36: first and last name are swapped</td><td>Whole pack only</td><td>Account</td></tr>
+<tr><td>60: "Error 101" in the list of subjects</td><td>Whole pack only</td><td>Contact</td></tr>
+</table>
+<p>The numbers are from the <a href="https://github.com/testsmith-io/practice-software-testing/blob/main/docs/sprints/sprint5-with-bugs.md">documented list</a>. Each defect was confirmed in a browser first.</p>
+
+<h2>Read it honestly</h2>
+<ul>
+<li><strong>Five of ten is not a miss rate.</strong> This shop has all its bugs at once. I expect a real change to bring far fewer, and mostly near the area it touched. <span class="lab">Inference</span></li>
+<li><strong>The selection did what we asked.</strong> The ticket said Product and Cart. The other defects are elsewhere.</li>
+<li><strong>The core earned its place once.</strong> Nobody had put Account on the ticket, and R19 still found defect 32.</li>
+<li><strong>Two red results, one defect.</strong> Both sorting examples fail because of defect 2. Count defects, not red lines.</li>
+</ul>
+
+<h2>What to do with a miss</h2>
+<table>
+<tr><th>Cause</th><th>Reaction</th></tr>
+<tr><td>The ticket forgot an area</td><td>Talk to the author, and improve the ticket form</td></tr>
+<tr><td>Two areas depend on each other</td><td>Give the scenario a second area tag</td></tr>
+<tr><td>It is expensive wherever it comes from</td><td>Score it for the core</td></tr>
+<tr><td>Bad luck, small damage</td><td>Write it down. Change nothing</td></tr>
+</table>
+<p>The last row matters. If each miss adds a scenario to the core, the core becomes the pack. <span class="lab">Inference</span></p>
+
+<h2>Check yourself</h2>
+<p>Answer from memory, without scrolling up.</p>
+<fieldset class="q"><p>1. Why is "five of ten missed" not a miss rate?</p>
+<button data-right data-why="A real change brings only a few.">The shop has every bug at once</button>
+<button data-why="It has more than ninety.">The shop has far too few bugs</button>
+<button data-why="It was: 11 of 11.">The run was not in fact complete</button>
+</fieldset>
+<fieldset class="q"><p>2. R19 found defect 32, but Account was not on the ticket. Why?</p>
+<button data-why="It named two known areas.">The ticket had a typing error</button>
+<button data-right data-why="It runs whatever the ticket says.">The scenario is in the core</button>
+<button data-why="It has one.">The scenario has two area tags</button>
+</fieldset>
+<fieldset class="q"><p>3. Two sorting examples fail. How many defects do you report?</p>
+<button data-why="Same cause, same fix.">Two, one for each line</button>
+<button data-why="Both orders are wrong for the customer.">None, the lines cancel out</button>
+<button data-right data-why="Count causes, not red lines.">One, with both as evidence</button>
+</fieldset>
+<fieldset class="q"><p>4. From lesson 5: a miss was cheap and unlucky. Does it join the core?</p>
+<button data-why="Soon the core would be the pack.">Yes, each miss joins it</button>
+<button data-right data-why="Write it down and change nothing.">No, the score is low</button>
+<button data-why="A rule like that is soon forgotten.">Yes, for one month only</button>
+</fieldset>
+
+<h2>Exercise</h2>
+<p>Run the whole pack on the shop with bugs, once, and compare:</p>
+<pre><code>SHOP=with-bugs sh scripts/run_regression.sh whole "compare with the ticket"
+python3 scripts/compare_runs.py out/reports/selected-with-bugs.xml out/reports/whole-with-bugs.xml</code></pre>
+<p>Choose one of the five missed defects. Should the selection have caught it? Decide what you would change, if anything.</p>
+<div class="rulecheck" data-id="MISS-2"></div>
+<details><summary>Show one possible answer (after you have tried)</summary><p>Decision: We change nothing after defect 60, because the contact form is a low risk and the whole pack found it after the merge. Why: a larger core would slow down every run for a small gain. Source: Team choice. Objection: "A customer could have seen it." Answer: Only if we released without a whole run, and we never do that.</p></details>
+
+<h2>The decision for your team</h2>
+<div class="rule" id="MISS-1">
+<p class="statement"><strong>MISS-1.</strong> We compare each whole run with the selected run before it. Every miss gets a cause, and only an expensive one changes the selection.</p>
+<dl>
+<dt>Why</dt><dd>Without this comparison, nobody knows what the shorter run costs.</dd>
+<dt>Source</dt><dd>Selection by hand misses tests: <a href="https://users.ece.utexas.edu/~gligoric/papers/GligoricETAL14ManualRTS.pdf">Gligoric et al. (2014)</a>. The comparison and the reactions: Team choice</dd>
+<dt>They will say</dt><dd>"So your selection misses half of the defects!"</dd>
+<dt>You answer</dt><dd>In a shop with 90 bugs on purpose, yes. That is why the whole pack runs after each merge, and here is the list for the last month.</dd>
+</dl>
+</div>
+
+<h2>Read next</h2>
+<p>Primary source: <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2015/05/The-Art-of-Testing-Less-without-Sacrificing-Quality.pdf">Herzig, Greiler, Czerwonka and Murphy (2015)</a>, section III and "Escaped Defects" in section IX. They measure the same thing on a very large scale.</p>
+<p>Anything unclear, or different in your team? Ask me in the chat. I'm your teacher for this course, so bring real examples, without employer names.</p>
+
+<p>Next: <a href="0014-keep-it-and-defend-it.html">Lesson 14: Keep it alive, and defend it</a>.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/decision-check.js"></script>
+</body></html>

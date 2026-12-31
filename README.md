@@ -1,6 +1,6 @@
 # Test automation courses
 
-Four short courses for test engineers, published at **https://mattkari.github.io/lessons**.
+Five short courses for test engineers, published at **https://mattkari.github.io/lessons**.
 This repository holds the course pages and the runnable practice exercises.
 
 | Course | Lessons | Live | Practice |
@@ -9,6 +9,7 @@ This repository holds the course pages and the runnable practice exercises.
 | Testing LLM applications with Promptfoo | 10 | [open](https://mattkari.github.io/lessons/promptfoo-llm-evals/index.html) | `promptfoo-llm-evals/practice` (Promptfoo YAML configs, free local models via Ollama) |
 | Python for Java testers | 12 | [open](https://mattkari.github.io/lessons/python-for-java-testers/index.html) | `python-for-java-testers/practice` (uv project with pytest) |
 | Designing a SIT sanity pack | 17 | [open](https://mattkari.github.io/lessons/sit-sanity-pack/index.html) | `sit-sanity-pack/practice` (two-stage Playwright for Java gate, plus a synthetic suite inventory) |
+| Shaping a regression pack | 14 | [open](https://mattkari.github.io/lessons/regression-pack/index.html) | `regression-pack/practice` (Playwright for Java, selection scripts in Python, GitHub Actions) |
 
 ## Running the practice
 
@@ -35,6 +36,14 @@ The Python exercises fail until you solve them. That is the point of the exercis
 
 It runs against a public demo shop, so do not run it in a loop. `inventory/` holds the selection exercise (Python 3, no packages).
 
+**Regression pack** (Java 17+, Maven and Python 3):
+
+    cd regression-pack/practice && sh scripts/run_regression.sh tickets/current.json
+
+It runs against the same shared demo shop, so do not run it in a loop. GitHub reads workflows only from the
+root of a repository, so the ones in `regression-pack/practice/.github` do nothing here. To run them, copy
+the folder into a private repository and read `runner/README.md` first.
+
 ## How the courses were made
 
 Each course was drafted with Claude Code's `/teach` skill and reviewed by me, Matt Karimov.
@@ -43,7 +52,8 @@ Google Java Style Guide, promptfoo.dev, OWASP GenAI, docs.python.org, pytest and
 links were checked before publishing. Where a lesson gives a view without an official source, it
 says so.
 
-Known limits: the GitLab CI examples have not been run on a GitLab server, and the Java side-by-side
+Known limits: the GitLab CI examples have not been run on a GitLab server. The GitHub Actions workflows of the
+regression pack course have run, in a private repository. The Java side-by-side
 snippets in the Python course were not compiled.
 
 The pages are plain HTML, so there is nothing to build: open `index.html` in any course folder.

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4: The area map and its owner</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body><main>
+<nav><a href="../index.html">All lessons</a> · Lesson 4 of 14 · <a href="../reference/cheat-sheet.html">Cheat sheet</a> · <a href="../reference/glossary.html">Glossary</a> · <a href="../reference/decisions.html">All decisions</a></nav>
+
+<h1>The area map and its owner</h1>
+<p class="lede">Tickets speak in components. Cucumber speaks in tags. Between them sits a file with nine lines, and somebody must own it.</p>
+<p>The recommendation: one CSV file in the repository, one owner for the file, and a review for each change to it.</p>
+<h2>The file</h2>
+<pre><code>area,tag,owner
+Product,@area-product,[name]
+Cart,@area-cart,[name]
+...
+Rentals,@area-rentals,[name]</code></pre>
+<p>The area is written exactly as on the ticket, for example as a Jira component. The tag is what the feature files use. The owner answers one question: is this list of scenarios still enough for this area?</p>
+<p><span class="lab">Team choice</span> The areas come from the ticket and not from the git diff. That is settled in the brief. It has a real advantage: a tester or a product owner can read the ticket and argue with it. Lesson 2 named its weakness.</p>
+
+<h2>Why a map, and not the tag on the ticket</h2>
+<ul>
+<li>A component can be renamed without touching a feature file.</li>
+<li>Two components can point to the same tag while an area is being split.</li>
+<li>The map is the list of <em>known</em> areas. Without it, no script can see that "Chekout" is a mistake.</li>
+</ul>
+
+<h2>The row that tells the truth</h2>
+<p>Rentals is on the map, but no scenario carries its tag. That is on purpose. The page exists in the shop and tickets can name it. If the row were missing, the gap would look like a typing error. Now the log can say it:</p>
+<pre class="bad"><code>RUN: the whole pack
+  reason: the area Rentals has no scenarios. NOBODY TESTS IT: check it by hand</code></pre>
+<p><span class="lab">Team choice</span> The brief does not say what to do here. I chose the whole pack plus a warning, because the core alone would look like a tested change. The whole pack does not test Rentals either. Only the warning helps.</p>
+
+<h2>Who owns it?</h2>
+<p>One person owns the file. For each area, one person knows the content. On GitHub, a <code>CODEOWNERS</code> file can enforce the review: people with admin or owner permissions "can require that pull requests have to be approved by code owners" (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">GitHub: About code owners</a>). <span class="lab">Source</span> For a private repository this needs a paid plan. An example is in <code>practice/.github/CODEOWNERS.example</code>.</p>
+
+<h2>Check yourself</h2>
+<p>Answer from memory, without scrolling up.</p>
+<fieldset class="q"><p>1. What does the area map translate?</p>
+<button data-why="The brief decided against the git diff.">Changed files into tags</button>
+<button data-right data-why="One row for each area.">Ticket words into tags</button>
+<button data-why="That is triage, in lesson 12.">Failed tests into tags</button>
+</fieldset>
+<fieldset class="q"><p>2. Why is Rentals on the map without any scenario?</p>
+<button data-why="It gets longer: the whole pack runs.">So the run gets shorter</button>
+<button data-why="The count does not use empty areas.">So the count stays right</button>
+<button data-right data-why="A missing row would look like a typing error.">So the gap becomes visible</button>
+</fieldset>
+<fieldset class="q"><p>3. Who should approve a change to the map?</p>
+<button data-right data-why="One name, so that somebody really decides.">The owner of the file</button>
+<button data-why="Then nobody feels responsible for a wrong row.">Any person in the team</button>
+<button data-why="The author would approve their own shortcut.">The author of the ticket</button>
+</fieldset>
+<fieldset class="q"><p>4. From lesson 2: what is the weakness of areas on a ticket?</p>
+<button data-why="In the study, people were faster than the tool.">A person can choose too slowly</button>
+<button data-right data-why="In 74% of sessions, one affected test was missing.">A person can choose too little</button>
+<button data-why="Time was not the problem.">A person can choose too late</button>
+</fieldset>
+
+<h2>Exercise</h2>
+<p>Your team has a component called "Backend". Half of all tickets use it, and it says nothing about what the customer sees. Write the decision for the area map.</p>
+<div class="rulecheck" data-id="MAP-2"></div>
+<details><summary>Show one possible answer (after you have tried)</summary><p>Decision: "Backend" does not go on the area map, so such a ticket runs the whole pack until somebody names the customer area. Why: an area that covers everything selects nothing useful. Source: Team choice. Objection: "Half of our runs will be whole runs." Answer: Yes, and that number shows how many tickets do not say what they change. It drops as soon as people name the area.</p></details>
+
+<h2>The decision for your team</h2>
+<div class="rule" id="MAP-1">
+<p class="statement"><strong>MAP-1.</strong> The area map is one file in the repository with one named owner. An area without scenarios stays on it.</p>
+<dl>
+<dt>Why</dt><dd>Without an owner the map gets old, and an old map selects the wrong tests without an error.</dd>
+<dt>Source</dt><dd>Review by owners: <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">GitHub: About code owners</a>. The map, the owner and the empty row: Team choice</dd>
+<dt>They will say</dt><dd>"Another file to maintain."</dd>
+<dt>You answer</dt><dd>Nine lines. The alternative is that each person keeps their own version in their head.</dd>
+</dl>
+</div>
+
+<h2>Read next</h2>
+<p>Primary source: <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners">GitHub: About code owners</a>. Read the introduction and "CODEOWNERS file location".</p>
+<p>Anything unclear, or different in your team? Ask me in the chat. I'm your teacher for this course, so bring real examples, without employer names.</p>
+
+<p>Next: <a href="0005-choosing-the-core.html">Lesson 5: Choosing the core by risk</a>.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/decision-check.js"></script>
+</body></html>
